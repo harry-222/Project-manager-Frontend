@@ -1,0 +1,218 @@
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  background: var(--md-sys-color-background, #f9f9ff);
+  padding: 24px;
+}
+
+.profile-intro h2 {
+  margin: 0;
+  color: var(--md-sys-color-on-background, #191c22);
+  font-size: 2rem;
+}
+
+.profile-intro p {
+  margin: 8px 0 0;
+  color: var(--md-sys-color-on-background-variant, #445154);
+  font-size: 1rem;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.profile-card {
+  background: var(--md-sys-color-surface, #f9f9ff);
+  border: 1px solid var(--md-sys-color-outline-variant, #c4c6d0);
+  border-radius: 24px;
+  padding: 26px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.05);
+}
+
+.profile-card h3 {
+  margin: 0 0 16px;
+  color: var(--md-sys-color-on-surface, #191c22);
+}
+
+.profile-info {
+  display: grid;
+  gap: 16px;
+}
+
+.profile-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: var(--md-sys-color-surface-container-lowest, #ffffff);
+  border-radius: 16px;
+}
+
+.profile-info span {
+  color: var(--md-sys-color-on-surface-variant, #445154);
+  font-size: 0.92rem;
+}
+
+.profile-info strong {
+  color: var(--md-sys-color-on-surface);
+  font-size: 1rem;
+}
+
+.profile-alert {
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.skills-summary {
+  min-height: 156px;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--md-sys-color-surface-container-lowest, #ffffff);
+  color: var(--md-sys-color-on-surface, #191c22);
+  border: 1px solid var(--md-sys-color-outline, #74797f);
+  border-radius: 18px;
+  padding: 12px 16px;
+  min-width: 160px;
+}
+
+.skill-pill strong {
+  color: var(--md-sys-color-primary, #415f91);
+}
+
+.skills-empty {
+  color: var(--md-sys-color-on-surface-variant);
+  padding: 32px 0;
+  text-align: center;
+}
+
+.skill-action-card {
+  padding-top: 30px;
+}
+
+.skill-action-header {
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+}
+
+.skill-action-header h3 {
+  margin: 0;
+}
+
+.skill-action-header p {
+  margin: 8px 0 0;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.profile-error {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+
+.skill-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.skill-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skill-field label {
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+}
+
+.skill-field input,
+.skill-field select {
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+}
+
+.skill-field input:focus,
+.skill-field select:focus {
+  outline: none;
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 4px rgba(65, 95, 145, 0.12);
+}
+
+.btn-save {
+  grid-column: span 2;
+  align-self: end;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--md-sys-color-primary), #4a6bb5);
+  color: var(--md-sys-color-on-primary);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-save:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(65, 95, 145, 0.18);
+}
+
+.skill-legend {
+  margin-top: 26px;
+}
+
+.skill-legend strong {
+  color: var(--md-sys-color-on-surface);
+}
+
+.skill-legend-list {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-legend-pill {
+  display: inline-flex;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-form {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-save {
+    grid-column: span 1;
+  }
+}

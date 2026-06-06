@@ -1,53 +1,95 @@
 import React, { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { messages } from '../api/api'
+import '../styles/chatroom.css'
 
 export default function Chatroom() {
   const [msgs, setMsgs] = useState([])
   const [text, setText] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
   useEffect(() => {
     fetchMessages()
-    const iv = setInterval(fetchMessages, 3000)
-    return () => clearInterval(iv)
+    const interval = setInterval(fetchMessages, 4000)
+    return () => clearInterval(interval)
   }, [])
 
   async function fetchMessages() {
+    setError(null)
     try {
       const res = await messages.list()
-      setMsgs(res.data || [])
+      console.log(res.data)
+      setMsgs(res.data?.data || [])
     } catch (err) {
-      console.error(err)
+      setError(err.response?.data?.message || 'Unable to load messages')
+    } finally {
+      setLoading(false)
     }
   }
 
   async function sendMessage(e) {
     e.preventDefault()
-    if (!text) return
+    if (!text.trim()) return
     try {
-      const res = await messages.create({ text })
+      const res = await messages.create({ message: text.trim() })
+      setMsgs((prev) => [...prev, res.data])
       setText('')
-      setMsgs((s) => [...s, res.data])
     } catch (err) {
-      alert(err.response?.data?.message || err.message)
+      setError(err.response?.data?.message || 'Unable to send message')
     }
   }
 
   return (
-    <div>
-      <h3>Global Chat</h3>
-      <div className="card p-3 mb-3" style={{ maxHeight: '50vh', overflowY: 'auto' }}>
-        {msgs.map((m) => (
-          <div key={m._id} className="mb-2">
-            <strong>{m.author?.username || 'Unknown'}</strong>: <span>{m.text}</span>
-            <div className="text-muted small">{new Date(m.createdAt).toLocaleString()}</div>
-          </div>
-        ))}
+    <div className="chatroom-page">
+      <div className="chatroom-header">
+        <div>
+          <h2>Global Chatroom</h2>
+          <p>See all messages from your team in one place.</p>
+        </div>
       </div>
 
-      <form onSubmit={sendMessage} className="d-flex gap-2">
-        <input value={text} onChange={(e) => setText(e.target.value)} className="form-control" placeholder="Write a message" />
-        <button className="btn btn-danger">Send</button>
-      </form>
+      <motion.div
+        className="chatroom-card"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+      >
+        {error && <div className="chat-error">{error}</div>}
+
+        <div className="chat-messages">
+          {loading ? (
+            <div className="chat-empty">Loading messages...</div>
+          ) : msgs.length === 0 ? (
+            <div className="chat-empty">No messages yet. Send the first message.</div>
+          ) : (
+            msgs.map((m) => (
+              <div key={m._id} className="chat-message">
+                <div className="message-avatar">{m.sender?.username?.[0] || 'U'}</div>
+                <div className="message-body">
+                  <div className="message-meta">
+                    <span className="message-author">{m.sender?.username || 'Unknown'}</span>
+                    <span className="message-time">{m.createdAt ? new Date(m.createdAt).toLocaleString() : ''}</span>
+                  </div>
+                  <p>{m.message}</p>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        <form className="chat-input-form" onSubmit={sendMessage}>
+          <input
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="Type your message here..."
+            className="chat-input"
+          />
+          <button type="submit" className="chat-send-btn">
+            Send
+          </button>
+        </form>
+      </motion.div>
     </div>
   )
 }

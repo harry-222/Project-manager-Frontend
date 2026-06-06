@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link, Outlet, useNavigate } from 'react-router-dom'
-import '../index.css'
+import '../styles/layout.css'
 
 export default function Layout() {
   const navigate = useNavigate()
@@ -13,34 +13,41 @@ export default function Layout() {
   }
 
   return (
-    <div className="app-root">
-      <header className="navbar bg-light p-3 d-flex justify-content-between align-items-center">
-        <div className="d-flex align-items-center gap-3">
-          <h4 className="mb-0">ProjectManager</h4>
-          <nav>
-            <Link to="/projects" className="btn btn-sm btn-outline-danger me-2">Projects</Link>
-            <Link to="/profile" className="btn btn-sm btn-outline-danger me-2">Profile</Link>
-            <Link to="/chat" className="btn btn-sm btn-outline-danger">Chat</Link>
-          </nav>
+    <div className="layout-root">
+      <header className="layout-header">
+        <div className="layout-brand">
+          <div className="brand-mark">PM</div>
+          <div>
+            <h1>ProjectManager</h1>
+            <p>Manage your projects, skills and team chat.</p>
+          </div>
         </div>
 
-        <div className="d-flex align-items-center gap-3">
+        <div className="layout-user-panel">
           {user ? (
             <>
-              <span className="me-2">{user.username}</span>
-              <button className="btn btn-sm btn-danger" onClick={logout}>Logout</button>
+              <div className="user-badge">{user.username}</div>
+              <button className="btn-secondary" onClick={logout}>Logout</button>
             </>
           ) : (
-            <Link to="/login" className="btn btn-sm btn-primary">Login</Link>
+            <Link to="/login" className="btn-primary">Login</Link>
           )}
         </div>
       </header>
 
-      <main className="container py-4">
+      <nav className="layout-nav">
+        <Link to="/projects" className="nav-link">Projects</Link>
+        <Link to="/profile" className="nav-link">Profile</Link>
+        <Link to="/chat" className="nav-link">Chatroom</Link>
+      </nav>
+
+      <main className="layout-content">
         <Outlet />
       </main>
 
-      <footer className="text-center py-3">© ProjectManager</footer>
+      <footer className="layout-footer">
+        <span>© ProjectManager</span>
+      </footer>
     </div>
   )
 }
